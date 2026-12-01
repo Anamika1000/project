@@ -1,0 +1,30 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title></title>#}
+{#</head>#}
+{% extends 'temp/user.html' %}
+{% block base %}
+<body>
+<h1 align="center">comment</h1>
+<table border="4" align="center" class="table table-striped">
+    <tr>
+        <td>image</td>
+        <td>date</td>
+        <td>time</td>
+
+    </tr>
+    {% for i in obj %}
+    <tr>
+        <td><img src="/static/{{ i.P.p_id }}" height="30" width="30"></td>
+        <td>{{ i.date }}</td>
+        <td>{{ i.time }}</td>
+        <td><a href="{% url 'ccom' idd=i.p_id %}">comment </a></td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+{% endblock %}

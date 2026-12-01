@@ -1,0 +1,44 @@
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#	<title>photo</title>#}
+{#</head>#}
+{% extends 'temp/user.html' %}
+{% block base %}
+<body><center>
+
+        <form method="post" >
+            {% csrf_token %}
+            <h1>comment</h1>
+	<table>
+        {% for i in kk %}
+        <tr>
+        <td class="text-danger">{{ i.comment }}</td>
+            <td>{{ i.u.name }}</td>
+            <td> {{ i.date }}  {{ i.time }} </td>
+{#                 </td>#}
+        </tr>
+        {% endfor %}
+         <tr>
+             <td>comment</td>
+             <td><input type="text" name="comm" required="" class="form-control"></td>
+         </tr>
+
+		<tr><td></td>
+			<td><input type="submit" value="post" class="btn btn-primary"></td>
+		</tr>
+
+
+	</table>
+
+</form>
+{% if bul == 'cyber' %}
+    <script>
+        alert("fhdkhfkdhfk")
+    </script>
+{% endif %}
+</center>
+
+</body>
+</html>
+{% endblock %}

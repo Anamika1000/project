@@ -1,0 +1,31 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title></title>#}
+{#</head>#}
+{% extends 'temp/user.html' %}
+{% block base %}
+<body>
+<h1 align="center">share photos</h1>
+<table border="4" align="center" class="table table-striped">
+    <tr>
+        <td>image</td>
+        <td>date</td>
+        <td>time</td>
+
+    </tr>
+    {% for i in obj %}
+    <tr>
+        <td><img src="/static/{{ i.image }}" height="30" width="30"></td>
+        <td>{{ i.date }}</td>
+        <td>{{ i.time }}</td>
+    <td><a href="{% url 'shr1' idd=i.p_id %}">share</a></td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
+{% endblock %}

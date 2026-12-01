@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>friend</title>
+</head>
+<body><center>
+	<tr>
+		<table>
+			<h1>friend registration</h1>
+	</tr>
+          <form method="post">
+              {% csrf_token %}
+
+
+          <tr>
+          	<td>name</td>
+          	<td><input type="text" name="abhi" required="" class="form-control"></td>
+          </tr>
+          <tr>
+          	<td>date of birth</td>
+          	<td><input type="date" name="dob" required="" class="form-control"></td>
+          	</tr>
+          	<tr>
+          		<td>Email</td>
+          		<td><input type="email" name="email" required="" class="form-control"></td>
+          	</tr>
+          	<tr>
+          		<td>phone no</td>
+          		<td><input type="text" name="phone" required="" pattern="[0-9]{10}" class="form-control"></td>
+          	</tr>
+          	<tr>
+          		<td><input type="submit" value="register" class="btn btn-primary"></td>
+          	</tr>
+          </form>
+      </table>
+  </center>
+
+</body>
+</html>

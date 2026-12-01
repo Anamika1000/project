@@ -1,0 +1,40 @@
+{% extends 'temp/admin.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+</head>
+<body><center>
+	<h1>view cyber</h1>
+	<table border="4" class="table table-striped">
+		<tr>
+{#			<td>c_id</td>#}
+			<td>comment</td>
+			<td>date</td>
+			<td>time</td>
+            <td> user name</td>
+            <td>email</td>
+            <td>phone number</td>
+		</tr>
+        {% for i in objval  %}
+
+		<tr>
+{#			<td></td>#}
+			<td>{{ i.comment  }}</td>
+			<td>{{ i.date }}</td>
+			<td>{{ i.time}}</td>
+            <td>{{ i.u.name }}</td>
+            <td>{{ i.u.email }}</td>
+            <td>{{ i.u.phone_no }}</td>
+
+		</tr>
+        {% endfor %}
+
+
+	</table>
+</center>
+
+</body>
+</html>
+{% endblock %}

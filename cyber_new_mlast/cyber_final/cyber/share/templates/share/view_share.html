@@ -1,0 +1,44 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title></title>#}
+{#</head>#}
+{% extends 'temp/user.html' %}
+{% block base %}
+<body>
+<h1 align="center"> view share photos</h1>
+<table border="4" align="center" class="table table-striped">
+    <tr>
+        <td>user name</td>
+        <td>image</td>
+        <td>date</td>
+        <td>time</td>
+
+    </tr>
+    {% for i in obj %}
+    <tr>
+        <td>{{ i.u.name }}</td>
+         {% if i.p.type == 'image' %}
+            <td><img src="/static/{{ i.p.image }}" width="100px;" height="50px;"></td>
+            {% elif i.p.type == 'video' %}
+            <td><video width="80" height="80" src="/static/{{ i.p.image }}"  controls>
+{#                  <source src="/static/{{ i.image }}" type="video/mp4">#}
+{#                  <source src="/static/{{ i.image }}" type="image/jpg">#}
+                Your browser does not support the video tag.
+                </video>
+        {% endif %}
+        <td>{{ i.date }}</td>
+        <td>{{ i.time }}</td>
+{#    <td><a href="{% url 'shr1' idd=i.p_id %}">share</a></td>#}
+
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
+{% endblock %}
+
+
+

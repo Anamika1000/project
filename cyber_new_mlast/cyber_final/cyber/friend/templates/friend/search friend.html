@@ -1,0 +1,51 @@
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#	<title></title>#}
+{#</head>#}
+{% extends 'temp/user.html' %}
+{% block base %}
+<body><center>
+	<h1>search friend</h1>
+	<table border="1" class="table table-striped">
+        <tr>
+    <form method="post">
+    {% csrf_token %}
+        <td><input type="text" name="lop"></td>
+        <td colspan="2"><input type="submit" name="search" value="search" class="badge-dark"></td>
+    </form>
+    </tr>
+		<tr>
+
+
+			<td>name</td>
+{#			<td>Email</td>#}
+			<td>photo</td>
+            <td>Status</td>
+{#            <td>date of birth</td>#}
+		</tr>
+        {% for i in objval %}
+		<tr>
+
+			<td>{{ i.name }}</td>
+{#			<td>{{ i.email }}</td>#}
+			<td><img src="/static/{{ i.photos }}" height="30" width="30"></td>
+            <td>{{ i.status }}</td>
+             <td><a href="/friend/request/{{ i.f_id }}" class="btn btn-primary">request</a> </td>
+{#          <td>{{ i.date_of_birth }}</td>#}
+		</tr>
+        {% endfor %}
+
+	</table>
+</center>
+{% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+</body>
+</html>
+{% endblock %}

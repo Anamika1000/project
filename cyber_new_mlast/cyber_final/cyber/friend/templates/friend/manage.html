@@ -1,0 +1,38 @@
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#	<title></title>#}
+{#</head>#}
+{% extends 'temp/user.html' %}
+{% block base %}
+<body><center>
+	<h1>manage friend</h1>
+	<table border="3" class="table table-striped">
+		<tr>
+
+
+			<td>name</td>
+			<td>photo</td>
+{#			<td>phone no</td>#}
+{#            <td>date of birth</td>#}
+            <td>status</td>
+		</tr>
+        {% for i in objval %}
+		<tr>
+
+			<td>{{ i.name }}</td>
+			<td><img src="/static/{{ i.photos }}" height="30px" width="30px"></td>
+{#			<td>{{ i.phone_no }}</td>#}
+{#            <td>{{ i.date_of_birth }}</td>#}
+            <td>{{ i.status }}</td>
+        <td><a href="/friend/approve/{{ i.f_id }}" class="btn btn-warning">approve</a> </td>
+        <td><a href="/friend/reject/{{ i.f_id }}" class="btn btn-danger">reject</a> </td>
+		</tr>
+        {% endfor %}
+
+	</table>
+</center>
+
+</body>
+</html>
+{% endblock %}

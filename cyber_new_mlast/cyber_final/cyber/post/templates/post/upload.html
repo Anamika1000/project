@@ -1,0 +1,32 @@
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#	<title>photo</title>#}
+{#</head>#}
+{% extends 'temp/user.html' %}
+{% block base %}
+<body><center>
+	<tr>
+	<table>
+		<h1> UPLOAD POST</h1>
+	</tr>
+		<form method="POST" enctype="multipart/form-data">
+			{% csrf_token %}
+         <tr>
+             <td>image</td>
+             <td><input type="file" name="img" required="" class="form-control"></td>
+         </tr>
+
+		<tr>
+			<td><input type="submit" value="post" class="btn btn-primary"></td>
+		</tr>
+		</form>
+
+	</table>
+
+
+</center>
+
+</body>
+</html>
+{% endblock %}

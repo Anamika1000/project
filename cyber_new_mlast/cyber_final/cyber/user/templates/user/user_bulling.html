@@ -1,0 +1,64 @@
+{% extends 'temp/home.html' %}
+{% block base %}
+<body style="background-color: #dce8f8;"><center>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h1 style="color: #5c3c92;">User Registration</h1>
+        <table>
+            <tr>
+                <td>Name</td>
+                <td><input type="text" name="name" required="" class="form-control"></td>
+            </tr>
+            <tr>
+                <td>Password</td>
+                <td><input type="password" name="psw" required="" class="form-control"></td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                <td>
+                    <input type="radio" name="btn" value="male" required="">Male
+                    <input type="radio" name="btn" value="female" required="">Female
+                </td>
+            </tr>
+            <tr>
+                <td>Posts</td>
+                <td><input type="file" name="pho" required="" class="form-control"></td>
+            </tr>
+            <tr>
+                <td>Date of Birth</td>
+                <td><input type="date" id="dateInput" name="dob"  max="" required="" class="form-control"></td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td><input type="text" name="address" required="" class="form-control"></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><input type="email" name="email" required="" class="form-control"></td>
+            </tr>
+            <tr>
+                <td>Phone Number</td>
+                <td><input type="text" name="phone" required="" class="form-control" pattern="[0-9]{10}" maxlength="10" minlength="10"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><input type="submit" value="Submit" class="btn btn-primary"></td>
+            </tr>
+        </table>
+    </form>
+</center>
+<script>
+    var currentYear = new Date().getFullYear();
+    document.getElementById('dateInput').setAttribute('max', currentYear + '-12-31');
+</script>
+{% if msg == "Successfully Registered" %}
+    <script>
+        alert("Successfully Registered")
+    </script>
+{% elif msg == "User exist" %}
+    <script>
+        alert("User with the same phone number or email exists")
+    </script>
+{% endif %}
+</body>
+{% endblock %}

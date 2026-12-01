@@ -1,0 +1,46 @@
+{% extends 'temp/user.html' %}
+{% block base %}
+        <center>
+<table>
+    {% for i in kk %}
+        <tr>
+            <td><img src="/static/{{ xx.images }}" style="border-radius: 100%;height: 40px; width: 40px;">
+                <b class="text-primary" style="font-size: 20px;">{{ i.u.name }}</b></td>
+        </tr>
+        <tr>
+        <td height="25px;"></td>
+        </tr>
+        <tr>
+        {% if i.type == 'image' %}
+            <td><img src="/static/{{ i.image }}" width="700px;" height="450px;"></td>
+            {% elif i.type == 'video' %}
+            <td><video width="700" height="450" src="/static/{{ i.image }}"  controls>
+{#                  <source src="/static/{{ i.image }}" type="video/mp4">#}
+{#                  <source src="/static/{{ i.image }}" type="image/jpg">#}
+                Your browser does not support the video tag.
+                </video>
+            </td>
+        {% else %}
+        <td>Loading Failed</td>
+        {% endif %}
+        </tr>
+        <tr>
+            <td height="10px;"></td>
+        </tr>
+        <tr>
+            <td>
+                <a href="/post/likeall/{{ i.p_id }}" class="btn btn-primary">Like <span class="text-danger">({{ i.no_of_like }})</span></a>
+                <a href="/comment/commt/{{ i.p_id }}" class="btn btn-success">Comment</a>
+
+                 <a href="/friend/frnd/{{ i.p_id }}" class="btn btn-danger">Share</a>
+            </td>
+        </tr>
+        <tr>
+            <td height="30px;"></td>
+        </tr>
+    {% endfor %}
+</table>
+        </center>
+
+
+{% endblock %}

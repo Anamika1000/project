@@ -1,0 +1,70 @@
+{% extends 'temp/admin.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .table th {
+            font-weight: bold;
+        }
+        .table-hover tbody tr:hover {
+            background-color: #e9ecef;
+        }
+        .custom-header {
+            color: #343a40;
+        }
+        .btn-custom {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="mt-4 mb-3 custom-header">Manage Users</h1>
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+			<th>Name</th>
+			<th>Date Of Birth</th>
+			<th>Address</th>
+			<th>Email</th>
+			<th>Phone Number</th>
+            <th>Status</th>
+            <th>Actions</th>
+		  </tr>
+        </thead>
+        <tbody>
+            {% for i in obval %}
+		  <tr>
+			<td>{{ i.name }}</td>
+			<td>{{ i.date_of_birth }}</td>
+			<td>{{ i.address }}</td>
+			<td>{{ i.email }}</td>
+			<td>{{ i.phone_no }}</td>
+            <td>{{ i.status }}</td>
+            <td>
+                <a href="{% url 'appr' idd=i.u_id %}" class="btn btn-warning btn-custom">Approved</a>
+                <a href="{% url 'rejc' idd=i.u_id %}" class="btn btn-danger btn-custom">Rejected</a>
+            </td>
+          </tr>
+          {% endfor %}
+            <!-- Add more rows for other users -->
+        </tbody>
+    </table>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+{% endblock %}

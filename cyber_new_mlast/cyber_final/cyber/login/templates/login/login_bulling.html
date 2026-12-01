@@ -1,0 +1,35 @@
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#	<title>login</title>#}
+{#</head>#}
+{% extends 'temp/home.html' %}
+{% block base %}
+<body><center>
+	<h1>LOGIN</h1>
+	<table>
+
+
+		<form method="POST">
+            {% csrf_token %}
+			<tr>
+{#			<td>USERNAME</td>#}
+			<td><input type="text" name="name" required="" class="form-control" placeholder="Username"></td>
+		</tr>
+		<tr>
+{#			<td>PASSWORD</td>#}
+			<td><input type="PASSWORD" name="pass" required="" class="form-control" placeholder="Password"></td>
+		</tr>
+{#		<tr><td></td>#}
+			<td><input type="submit" value="login" class=" btn btn-primary"></td>
+		</tr>
+		</form>
+
+	</table>
+
+
+</center>
+
+</body>
+</html>
+{% endblock %}

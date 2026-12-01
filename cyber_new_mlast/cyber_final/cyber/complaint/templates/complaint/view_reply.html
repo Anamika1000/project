@@ -1,0 +1,31 @@
+{% extends 'temp/user.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>View Feedback</title>
+</head>
+<body>
+<form>
+	<center>
+		<table border="1" class="table table-striped">
+			<tr>
+				<th>COMPLAINT</th>
+				<th>DATE</th>
+				<th>TIME</th>
+				<th>REPLY</th>
+			</tr>
+            {% for i in z %}
+			<tr>
+				<td>{{ i.complaint }}</td>
+				<td>{{ i.date }}</td>
+				<td>{{ i.time }}</td>
+				<td>{{ i.reply }}</td>
+				</tr>
+            {% endfor %}
+		</table>
+	</center>
+</form>
+</body>
+</html>
+{% endblock %}

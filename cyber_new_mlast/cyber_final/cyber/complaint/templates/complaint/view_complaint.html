@@ -1,0 +1,34 @@
+{% extends 'temp/admin.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Post and View Compliant</title>
+</head>
+<body>
+	<center>
+		<table border="1" class="table table-striped">
+			<tr>
+				<th>USER_NAME</th>
+				<th>COMPLAINT</th>
+				<th>DATE</th>
+				<th>TIME</th>
+	
+			</tr>
+            {% for i in x %}
+			<tr>
+				<td>{{ i.user.name }}</td>
+                <td>{{ i.complaint }}</td>
+                <td>{{ i.reply }}</td>
+				<td>{{ i.date }}</td>
+				<td>{{ i.time }}</td>
+				<td><button><a href="/complaint/reply/{{ i.complaint_id }}" class="btn btn-success">Reply</a></button>
+				</td>
+			</tr>
+            {% endfor %}
+		</table>
+	</center>
+</form>
+</body>
+</html>
+{% endblock %}

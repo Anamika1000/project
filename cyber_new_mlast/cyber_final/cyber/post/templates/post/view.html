@@ -1,0 +1,48 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title></title>#}
+{#</head>#}
+{% extends 'temp/user.html' %}
+{% block base %}
+<body>
+<h1 align="center">edit photos</h1>
+<table border="4" align="center" class="table table-striped">
+    <tr>
+        <td>image</td>
+        <td>date</td>
+        <td>time</td>
+
+    </tr>
+
+
+
+
+    {% for i in obj %}
+    <tr>
+{#        <td><img src="/static/{{ i.image }}" height="30" width="30"></td>#}
+        {% if i.type == 'image' %}
+            <td><img src="/static/{{ i.image }}" width="200px;" height="100px;"></td>
+            {% elif i.type == 'video' %}
+            <td><video width="200" height="100" src="/static/{{ i.image }}"  controls>
+{#                  <source src="/static/{{ i.image }}" type="video/mp4">#}
+{#                  <source src="/static/{{ i.image }}" type="image/jpg">#}
+                Your browser does not support the video tag.
+                </video>
+            </td>
+        {% else %}
+        <td>Loading Failed</td>
+        {% endif %}
+        <td>{{ i.date }}</td>
+        <td>{{ i.time }}</td>
+        <td><a href="{% url 'ed1' idd=i.p_id %}" >edit </a></td>
+        <td><a href="/post/delete/{{ i.p_id }}">delete</a></td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
+{% endblock %}

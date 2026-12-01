@@ -1,0 +1,84 @@
+{% extends 'temp/user.html' %}
+{% block base %}
+<!DOCTYPE html>
+{#<html>#}
+{#<head>#}
+{#	<title></title>#}
+{#</head>#}
+{#<body><center>#}
+{#	<h1>view cyber</h1>#}
+{#	<table class="table table-striped">#}
+{#		<tr>#}
+{#			<td>c_id</td>#}
+{#			<td>comment</td>#}
+{#			<td>date</td>#}
+{#			<td>time</td>#}
+{#		</tr>#}
+{#        {% for i in objval  %}#}
+{##}
+{#		<tr>#}
+{#			<td></td>#}
+{#			<td>{{ i.comment  }}</td>#}
+{#			<td>{{ i.date }}</td>#}
+{#			<td>{{ i.time}}</td>#}
+{#		</tr>#}
+{#        {% endfor %}#}
+{##}
+{##}
+{#	</table>#}
+{#</center>#}
+{##}
+{#</body>#}
+{#</html>#}
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Cyber</title>
+    <style>
+        /* Basic CSS for comment styling */
+        .comment {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .comment p {
+            margin: 0;
+        }
+        .comment .meta {
+            font-size: 0.8em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<center>
+    <h1> View Cyber</h1>
+    <div id="comments">
+        <!-- Comments will be displayed here -->
+    </div>
+
+    <!-- Example comments -->
+{#<div class="row">#}
+     {% for i in objval  %}
+    <div class="comment">
+        <p>{{ i.comment }}</p>
+        <p>{{ i.date }}</p>
+        <p>{{ i.time }}</p>
+    </div>
+    {% endfor %}
+{#</div>#}
+{#    <div class="comment">#}
+{#        <p>User 2: I agree, very informative.</p>#}
+{#        <p class="meta">Posted on May 10, 2024 at 10:15 AM</p>#}
+{#    </div>#}
+{#    <div class="comment">#}
+{#        <p>User 3: Thanks for sharing!</p>#}
+{#        <p class="meta">Posted on May 10, 2024 at 10:30 AM</p>#}
+{#    </div>#}
+</center>
+</body>
+</html>
+
+{% endblock %}
